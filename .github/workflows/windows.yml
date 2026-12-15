@@ -172,6 +172,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: BigWaveRadio-${{ steps.ver.outputs.ver }}-windows-x64-msvc
           path: |
             dist/BigWaveRadio-*-windows-x64.zip

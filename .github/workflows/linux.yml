@@ -146,6 +146,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag == '' && 7 || 3 }}
           name: BigWaveRadio-${{ steps.ver.outputs.ver }}-linux-${{ matrix.arch }}
           path: |
             dist/BigWaveRadio-*-linux-*.tar.gz
